@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F3EFE4;
+  --color-paper-dim: #EAE4D4;
+  --color-ink: #201D1A;
+  --color-brand-indigo: #232B4D;
+  --color-brand-indigo-2: #2E3861;
+  --color-marigold: #E8A23D;
+  --color-coral: #E85C41;
+  --color-sage: #6F9A6B;
+  --color-line: rgba(32, 29, 26, 0.14);
+}
+
+:root {
+  --paper: #F3EFE4;
+  --paper-dim: #EAE4D4;
+  --ink: #201D1A;
+  --indigo: #232B4D;
+  --indigo-2: #2E3861;
+  --marigold: #E8A23D;
+  --coral: #E85C41;
+  --sage: #6F9A6B;
+  --line: rgba(32,29,26,0.14);
+  --radius: 2px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom fonts styling */
+.font-display {
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Receipt Collage card custom jagged bottom */
+.receipt {
+  background: #FFFDF8;
+  padding: 28px 24px 34px;
+  box-shadow: 0 24px 60px -20px rgba(35, 43, 77, 0.2), 0 2px 0 rgba(32, 29, 26, 0.04);
+  position: relative;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+}
+
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 14px;
+  background-image: radial-gradient(circle at 8px 0, transparent 7px, #FFFDF8 7.5px);
+  background-size: 16px 14px;
+  background-repeat: repeat-x;
+  transform: translateY(1px) rotate(180deg);
+}
+
+/* Stamp design */
+.stamp {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--sage);
+  border: 2px solid var(--sage);
+  padding: 5px 10px;
+  border-radius: 4px;
+  transform: rotate(9deg);
+  letter-spacing: 0.04em;
+  background: rgba(111, 154, 107, 0.06);
+}
+
+.stamp.over {
+  color: var(--coral);
+  border-color: var(--coral);
+  background: rgba(232, 92, 65, 0.06);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink);
+}

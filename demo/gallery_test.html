@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WearWise Fashion Showroom</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #1f2833;
+      --accent: #66fcf1;
+      --accent-dim: #45a29e;
+      --text: #c5c6c7;
+      --text-bright: #ffffff;
+      --border: rgba(102, 252, 241, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 3rem 1.5rem;
+      min-height: 100%;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 30%, #66fcf1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--accent-dim);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: rgba(31, 40, 51, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(102, 252, 241, 0.12);
+    }
+
+    .image-container {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background-color: #151a22;
+      overflow: hidden;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-cover: cover;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .image-container img {
+      transform: scale(1.08);
+    }
+
+    .tag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(11, 12, 16, 0.85);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 0.75rem;
+      line-clamp: 2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.8rem;
+      line-height: 1.4;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      border-t: 1px dashed rgba(197, 198, 199, 0.15);
+      padding-top: 1rem;
+    }
+
+    .price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .btn {
+      background: transparent;
+      border: 1px solid var(--accent-dim);
+      color: var(--accent-dim);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .card:hover .btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <span class="subtitle">Dynamic Image Showcase</span>
+      <h1>30+ Product Images in a Single Page</h1>
+    </header>
+
+    <div class="grid">
+      <!-- Generated Cards (30 items) -->
+      
+      <!-- SHOES (6 items) -->
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Footwear</span>
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80" alt="Nike Red Premium Sneaker">
+        </div>
+        <div class="content">
+          <h3 class="title">Nike Air Max Speed Red Premium Sneaker</h3>
+          <div class="footer">
+            <span class="price">₹8,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Footwear</span>
+          <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=80" alt="Puma Retro Mustard Leather Sneakers">
+        </div>
+        <div class="content">
+          <h3 class="title">Puma Suede Retro Mustard Yellow Sneakers</h3>
+          <div class="footer">
+            <span class="price">₹5,499</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Footwear</span>
+          <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&auto=format&fit=crop&q=80" alt="Nike Zoom Pegasus Active Shoes">
+        </div>
+        <div class="content">
+          <h3 class="title">Nike Zoom Pegasus Sports Edition Green</h3>
+          <div class="footer">
+            <span class="price">₹11,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Footwear</span>
+          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&auto=format&fit=crop&q=80" alt="Adidas Pastel Dream platform sneakers">
+        </div>
+        <div class="content">
+          <h3 class="title">Adidas Originals Pastel Dream Platform Sneakers</h3>
+          <div class="footer">
+            <span class="price">₹7,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Footwear</span>
+          <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&auto=format&fit=crop&q=80" alt="Vans Classic Black Canvas Slip-Ons">
+        </div>
+        <div class="content">
+          <h3 class="title">Vans Old Skool Classic Canvas Slip-Ons</h3>
+          <div class="footer">
+            <span class="price">₹3,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Footwear</span>
+          <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&auto=format&fit=crop&q=80" alt="New Balance 990 Series Running Shoes">
+        </div>
+        <div class="content">
+          <h3 class="title">New Balance 990 Retro Grey Running Shoes</h3>
+          <div class="footer">
+            <span class="price">₹14,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WATCHES (6 items) -->
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Watches</span>
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80" alt="Minimalist Sandstone Dial Watch">
+        </div>
+        <div class="content">
+          <h3 class="title">MVMT Minimalist Sandstone Dial Watch</h3>
+          <div class="footer">
+            <span class="price">₹12,499</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Watches</span>
+          <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&auto=format&fit=crop&q=80" alt="Fossil Machine Brown Leather Watch">
+        </div>
+        <div class="content">
+          <h3 class="title">Fossil Machine Brown Leather Chronograph Watch</h3>
+          <div class="footer">
+            <span class="price">₹8,495</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Watches</span>
+          <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&auto=format&fit=crop&q=80" alt="Seiko Sport Diver Automatic Black watch">
+        </div>
+        <div class="content">
+          <h3 class="title">Seiko Sport Diver Automatic Stainless Steel Watch</h3>
+          <div class="footer">
+            <span class="price">₹23,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Watches</span>
+          <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600&auto=format&fit=crop&q=80" alt="Vintage Leather Dial Quartz Watch">
+        </div>
+        <div class="content">
+          <h3 class="title">Daniel Wellington Vintage Leather Strap Watch</h3>
+          <div class="footer">
+            <span class="price">₹11,495</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Watches</span>
+          <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&auto=format&fit=crop&q=80" alt="Apple Watch Sport Mesh Edition">
+        </div>
+        <div class="content">
+          <h3 class="title">Apple Watch Active Mesh Strap Special Edition</h3>
+          <div class="footer">
+            <span class="price">₹34,900</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Watches</span>
+          <img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=600&auto=format&fit=crop&q=80" alt="Minimalist Rose Gold Mesh Watch">
+        </div>
+        <div class="content">
+          <h3 class="title">Skagen Rose Gold Mesh Dress Watch</h3>
+          <div class="footer">
+            <span class="price">₹9,499</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGS (6 items) -->
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Bags</span>
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop&q=80" alt="Red Textured Designer Leather Handbag">
+        </div>
+        <div class="content">
+          <h3 class="title">Prada Saffiano Red Textured Leather Handbag</h3>
+          <div class="footer">
+            <span class="price">₹89,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Bags</span>
+          <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&auto=format&fit=crop&q=80" alt="Yellow Modernist Leather Tote Bag">
+        </div>
+        <div class="content">
+          <h3 class="title">Aldo Yellow Modernist Boxy Leather Tote Bag</h3>
+          <div class="footer">
+            <span class="price">₹6,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Bags</span>
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format&fit=crop&q=80" alt="Tan Brown Vintage Shoulder Hobo Bag">
+        </div>
+        <div class="content">
+          <h3 class="title">Fossil Vintage Tan Brown Soft Suede Hobo Bag</h3>
+          <div class="footer">
+            <span class="price">₹14,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Bags</span>
+          <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&auto=format&fit=crop&q=80" alt="Sleek Minimal Slate Backpack">
+        </div>
+        <div class="content">
+          <h3 class="title">Herschel Minimalist Slate Grey Daily Backpack</h3>
+          <div class="footer">
+            <span class="price">₹4,499</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Bags</span>
+          <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?w=600&auto=format&fit=crop&q=80" alt="Peach Coral Daily Handbag">
+        </div>
+        <div class="content">
+          <h3 class="title">Caprese Peach Coral Daily Travel Shoulder Bag</h3>
+          <div class="footer">
+            <span class="price">₹3,799</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Bags</span>
+          <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc15a490?w=600&auto=format&fit=crop&q=80" alt="Woven Bohemian Straw Beach Clutch">
+        </div>
+        <div class="content">
+          <h3 class="title">Bona Woven Bohemian Straw Beach Tote Clutch</h3>
+          <div class="footer">
+            <span class="price">₹2,499</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLOTHES (12 items) -->
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80" alt="Mustard Yellow Summer Dress">
+        </div>
+        <div class="content">
+          <h3 class="title">Tokyo Talkies Mustard Yellow Ribbed Summer Dress</h3>
+          <div class="footer">
+            <span class="price">₹1,899</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&auto=format&fit=crop&q=80" alt="White Loose Woolen Knit Sweater">
+        </div>
+        <div class="content">
+          <h3 class="title">H&M Loose Fit Cotton Woolen Knit Sweater</h3>
+          <div class="footer">
+            <span class="price">₹2,999</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&auto=format&fit=crop&q=80" alt="Premium Pastel Floral Silk Scarf">
+        </div>
+        <div class="content">
+          <h3 class="title">Zara Floral Silk Summer Beach Over-Kimono</h3>
+          <div class="footer">
+            <span class="price">₹3,499</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&auto=format&fit=crop&q=80" alt="Distressed Raw Blue Denim Jeans">
+        </div>
+        <div class="content">
+          <h3 class="title">Levi's 501 Mid-Rise Distressed Raw Denim Jeans</h3>
+          <div class="footer">
+            <span class="price">₹4,299</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=600&auto=format&fit=crop&q=80" alt="Urban Streetwear Black Hoodie">
+        </div>
+        <div class="content">
+          <h3 class="title">Wrogn Urban Loose Fit Heavy Black Hoodie</h3>
+          <div class="footer">
+            <span class="price">₹2,499</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&auto=format&fit=crop&q=80" alt="Pastel Mint Green Chiffon Tunic">
+        </div>
+        <div class="content">
+          <h3 class="title">Anouk Pastel Mint Green Embroidered Chiffon Kurti</h3>
+          <div class="footer">
+            <span class="price">₹1,599</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&auto=format&fit=crop&q=80" alt="Modern Graphic Typographic T-Shirt">
+        </div>
+        <div class="content">
+          <h3 class="title">The Souled Store Graphic Typographic Print T-Shirt</h3>
+          <div class="footer">
+            <span class="price">₹799</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80" alt="Vintage washed Charcoal Crewneck Tee">
+        </div>
+        <div class="content">
+          <h3 class="title">Roadster Washed Charcoal Grey Crewneck Tee</h3>
+          <div class="footer">
+            <span class="price">₹699</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&auto=format&fit=crop&q=80" alt="Slim-Fit Monochrome striped Casual Shirt">
+        </div>
+        <div class="content">
+          <h3 class="title">Jack & Jones Monochrome Striped Casual Shirt</h3>
+          <div class="footer">
+            <span class="price">₹1,899</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&auto=format&fit=crop&q=80" alt="Cream Ribbed Crewneck Sweater">
+        </div>
+        <div class="content">
+          <h3 class="title">Athena Cream Ribbed Knit Fitted Crewneck Sweater</h3>
+          <div class="footer">
+            <span class="price">₹2,199</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&auto=format&fit=crop&q=80" alt="Men Polo Collar Sky Blue Shirt">
+        </div>
+        <div class="content">
+          <h3 class="title">U.S. Polo Assn. Men Sky Blue Cotton Solid Shirt</h3>
+          <div class="footer">
+            <span class="price">₹2,399</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="image-container">
+          <span class="tag">Apparel</span>
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&auto=format&fit=crop&q=80" alt="Pastel Coral Chiffon Saree">
+        </div>
+        <div class="content">
+          <h3 class="title">Sangria Peach & Coral Solid Border Chiffon Saree</h3>
+          <div class="footer">
+            <span class="price">₹2,899</span>
+            <button class="btn">View Product</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

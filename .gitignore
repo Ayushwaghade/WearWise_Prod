@@ -1,0 +1,62 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Logs and databases
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+*.sqlite
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.parcel-cache/
+.cache/
+
+# System / Scratch files
+.gemini/
+scratch/
+temp/
+tmp/
+
+#This is Added by Ayush Waghade
+
+# Large dataset folders and files
+dataset/raw/
+dataset/image_cache/
+dataset/*.csv
+dataset/*.zip
+dataset/*.xlsx
+**/node_modules/
+

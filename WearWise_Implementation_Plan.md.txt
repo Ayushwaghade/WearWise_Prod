@@ -1,0 +1,351 @@
+# WearWise — Implementation Plan
+
+**Cross-Platform AI Outfit Recommender**
+Version 1.0
+
+---
+
+## Executive Summary
+
+WearWise is an AI-powered fashion aggregator that recommends complete outfits within a user-defined budget by pulling real-time inventory from multiple Indian fashion platforms (Myntra, Ajio, Amazon Fashion, Nykaa Fashion). Unlike single-platform apps, WearWise assembles the best outfit combination **across all retailers simultaneously** — something no single platform can replicate, since each only shows its own catalog.
+
+**Core differentiator:** One outfit. Multiple platforms. Hard budget ceiling. AI-assembled.
+
+**Frontend:** React + Vite web app (chosen over native mobile for MVP speed — ships faster, no app store review cycle, and is fully responsive for mobile browsers).
+
+---
+
+## Phase Overview
+
+| Phase | Timeline | Deliverables | Goal |
+|---|---|---|---|
+| Phase 0 | Week 1–2 | Architecture, API research, dataset planning | Foundation |
+| Phase 1 | Week 3–6 | Dataset pipeline, Gemini Vision labeling | Data Layer |
+| Phase 2 | Week 7–10 | AI pipeline, live API integration | Core Engine |
+| Phase 3 | Week 11–14 | React/Vite web app, outfit cards | Product |
+| Phase 4 | Week 15–16 | Beta launch, 20 users, feedback | Validation |
+| Phase 5 | Week 17–20 | Iteration, scaling, monetization | Growth |
+
+---
+
+## Phase 0 — Foundation & Research (Week 1–2)
+
+### 0.1 API Research & Access
+
+- Sign up for **Amazon Product Advertising API** — easiest to get approved, most reliable data
+- Apply for **Flipkart Affiliate API** access
+- Evaluate **RapidAPI shopping aggregators** (SerpApi, Rainforest API) as a fallback for Myntra/Ajio coverage
+- Test rate limits, response formats, and item data quality for each
+- Document which platforms provide: price, stock status, image URL, category, and deep link
+
+### 0.2 Architecture Decisions
+
+| Decision | Choice | Why |
+|---|---|---|
+| Frontend | React + Vite | Fast dev server, instant HMR, no app-store review, ships to web immediately |
+| Database | MongoDB Atlas | Document store + vector search in one system |
+| AI (assembly) | Claude / GPT-4o | Strong reasoning over structured candidate lists |
+| AI (labeling) | Gemini Vision API | Best cost/quality for image-to-metadata |
+| Hosting (frontend) | Vercel / Netlify | Zero-config Vite deploys, free tier sufficient for MVP |
+| Hosting (backend) | Railway / Render | Cheap, fast to deploy, good for Node APIs |
+
+### 0.3 Define Metadata Schema
+
+The exact labels Gemini will generate for every catalog item:
+
+```json
+{
+  "category": "shirt | trouser | shoes | watch | dupatta | kurta | ...",
+  "color_primary": "navy | white | olive | mustard",
+  "color_secondary": "string | null",
+  "material": "cotton | linen | polyester | silk | denim",
+  "fit_type": "slim | regular | oversized | relaxed",
+  "formality": "casual | smart_casual | semi_formal | formal | ethnic",
+  "occasion_tags": ["office", "date", "wedding", "festival", "party", "college"],
+  "pattern": "solid | striped | checked | floral | printed | embroidered",
+  "gender": "mens | womens | unisex",
+  "season": "summer | winter | all_season"
+}
+```
+
+---
+
+## Phase 1 — Dataset Pipeline (Week 3–6)
+
+### 1.1 Image Collection (Week 3)
+
+Target: **1,500 product images** across all outfit categories.
+
+- 300 shirts/tops, 300 bottoms, 250 shoes, 200 ethnic wear, 200 accessories, 250 misc
+- Source from affiliate API product feeds, public retailer sitemaps, or manual download
+- Store as: `/dataset/raw/{category}/{item_id}.jpg`
+- Master CSV: `item_id, source_url, platform, category, price, product_url`
+
+### 1.2 Gemini Vision Labeling Pipeline (Week 4–5)
+
+Batch processing script that:
+
+1. Reads images from `/dataset/raw/` in batches of 500/day (free tier limit)
+2. Sends each image to Gemini Vision with a structured prompt
+3. Receives JSON metadata per item
+4. Validates JSON against the schema — rejects malformed responses
+5. Saves results to the database **immediately**, not in-memory (crash-safe)
+6. Tracks processed items so the script is resumable if interrupted
+
+**Gemini prompt template:**
+
+```
+Analyze this clothing item image. Return ONLY a valid JSON object with keys:
+category, color_primary, color_secondary, material, fit_type, formality,
+occasion_tags (array), pattern, gender, season.
+No preamble, no markdown formatting, no explanation — JSON only.
+```
+
+Run schedule: Day 1 (500 items) → Day 2 (500 items) → Day 3 (500 items).
+
+### 1.3 Quality Control (Week 6)
+
+- Manually review a 10% random sample of generated labels
+- Flag and re-process items where Gemini output was wrong or incomplete
+- Build a simple internal admin page to browse/correct labels
+- Generate embeddings for each item from combined metadata text
+- Store embeddings in MongoDB Atlas Vector Search for hybrid search
+
+---
+
+## Phase 2 — AI Pipeline & Live API Integration (Week 7–10)
+
+### 2.1 Live API Integration (Week 7–8)
+
+Unified product fetcher that queries multiple platforms simultaneously:
+
+- **Amazon PA-API** — search by keyword + category → price, image, stock, URL
+- **RapidAPI Shopping aggregators** — fallback for Myntra/Ajio coverage
+- Parallel API calls (not sequential) for latency
+- Normalize all responses into one unified item schema regardless of source
+- Cache results for 15 minutes (Redis) to avoid re-fetching identical queries
+- Graceful degradation — if one platform's API fails, continue with the others
+
+### 2.2 AI Outfit Assembly Engine (Week 8–9)
+
+```
+User Query (budget + occasion + gender + style)
+        │
+        ▼
+Step 1 — AI generates outfit INTENT
+  e.g. "slim white linen shirt + navy chinos + white sneakers + minimal watch"
+  Structured as: [{category, color, style_keywords, formality}, ...]
+        │
+        ▼
+Step 2 — LIVE RETRIEVAL
+  For each piece in intent, query live APIs with generated search terms
+  Retrieve top 10 candidates per category across all platforms
+  Filter out-of-stock items immediately
+        │
+        ▼
+Step 3 — AI assembles 3–5 COMPLETE outfit combinations
+  Constraints: total price ≤ budget, style coherence, occasion fit
+  Generates a one-line "why this works" note per outfit
+        │
+        ▼
+Step 4 — BUDGET VALIDATION
+  Hard check: sum(item prices) ≤ user budget
+  If no valid combination found → relax one category, retry
+        │
+        ▼
+Outfit cards returned to frontend
+```
+
+### 2.3 Backend API (Week 9–10)
+
+- `POST /api/recommend` — body: `{ budget, occasion, gender, style }`
+- Response: array of outfit objects — items, total price, platform sources, buy links
+- Request logging on every query (needed for later analysis)
+- Rate limit: 10 requests/minute per user
+- Deploy to Railway/Render
+
+---
+
+## Phase 3 — React + Vite Web App (Week 11–14)
+
+### 3.1 Project Setup
+
+```bash
+npm create vite@latest wearwise-web -- --template react-ts
+cd wearwise-web
+npm install
+npm install react-router-dom axios @tanstack/react-query zustand
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+```
+
+- **React Router** — page navigation (Home → Results → Outfit Detail → Saved)
+- **TanStack Query** — data fetching, caching, loading/error states for `/api/recommend`
+- **Zustand** — lightweight global state (budget, filters, saved outfits)
+- **Tailwind CSS** — styling, fast iteration, consistent design tokens
+
+### 3.2 Suggested Folder Structure
+
+```
+src/
+├── components/
+│   ├── BudgetSlider.tsx
+│   ├── OccasionPicker.tsx
+│   ├── OutfitCard.tsx
+│   ├── PlatformBadge.tsx
+│   └── LoadingSkeleton.tsx
+├── pages/
+│   ├── Home.tsx
+│   ├── Results.tsx
+│   ├── OutfitDetail.tsx
+│   └── SavedOutfits.tsx
+├── hooks/
+│   └── useRecommend.ts
+├── store/
+│   └── useAppStore.ts       # Zustand store
+├── api/
+│   └── client.ts            # axios instance + endpoint calls
+├── types/
+│   └── outfit.ts
+├── App.tsx
+└── main.tsx
+```
+
+### 3.3 Core Pages
+
+**Home (`/`)**
+- Budget slider (₹500 – ₹10,000)
+- Occasion picker (Office, Date, Wedding, Festival, Party, College)
+- Gender toggle
+- Optional style tags (minimal, bold, ethnic, streetwear)
+- "Find My Outfit" CTA → navigates to `/results` with query params
+
+**Results (`/results`)**
+- Grid/stack of outfit cards (3–5 per query)
+- Each card: combined outfit image, total price vs. budget, platform badges, one-line AI note
+- Skeleton loaders while `/api/recommend` resolves
+- Empty state if no combination fits budget (suggest relaxing budget by X%)
+
+**Outfit Detail (`/outfit/:id`)**
+- Full outfit breakdown — each item with image, price, platform
+- "Buy on [Platform]" buttons — external links with affiliate tags
+- Save/bookmark button
+
+**Saved Outfits (`/saved`)**
+- Persisted outfits (localStorage for MVP, backend-synced later with auth)
+
+### 3.4 Outfit Card Component — Key Requirements
+
+- Combined outfit image (collage of item images, generated client-side or pre-rendered)
+- Total price prominent: `₹2,649 / ₹2,800 budget`
+- Platform source badges (Myntra | Ajio | Amazon) — small, colored chips
+- One-line AI styling note
+- Tap/click individual items to see per-item price
+
+### 3.5 Festive/Ethnic Mode
+
+- Dedicated occasion category and visual theme for Diwali, weddings, Eid, Navratri
+- Separate tags: lehenga, kurta set, sherwani, saree-blouse combo
+- This is the **launch identity** — invest extra design polish here (richer color palette, festive imagery) since it's the differentiating wedge against incumbents
+
+### 3.6 Deployment
+
+- Frontend → Vercel (auto-deploy on push to `main`, preview deploys per PR)
+- Environment variables for API base URL (`VITE_API_BASE_URL`)
+- Add basic SEO meta tags + Open Graph tags for shareability
+
+---
+
+## Phase 4 — Beta Launch & Validation (Week 15–16)
+
+### 4.1 Beta User Recruitment
+
+- Target: 20–30 users from personal network, college groups, fashion communities
+- Focus: age 18–28, budget-conscious, mobile-web shoppers
+- Onboard personally where possible — watch them use the app, note friction
+
+### 4.2 The One Metric That Matters
+
+> **Did the user click "Buy" on at least one item from the recommended outfit?**
+
+This is the north star for beta — everything else is secondary.
+
+- Track: query-to-click rate, time on results screen, outfit save rate
+- Post-week survey: "Was the outfit actually wearable together?"
+- Target: 40%+ of users click at least one item link
+
+### 4.3 Feedback Loop
+
+- Thumbs up/down on each outfit card
+- Open text: "What would make this outfit better?"
+- Weekly review of all feedback, prioritize top 3 fixes
+
+---
+
+## Phase 5 — Iteration & Monetization (Week 17–20)
+
+### 5.1 Iteration Priorities
+
+- Fix top 3 pain points from beta feedback before scaling
+- Add platform integrations based on searched-but-missing items
+- Improve AI assembly prompts using real feedback data
+
+### 5.2 Monetization
+
+- Affiliate commissions: Amazon (4–8%), Flipkart (4–12%) — active from launch
+- Track every click with affiliate tags — day-1 revenue source
+- Target Month 3: ₹5,000–10,000/month from affiliate clicks
+- Future: WearWise Pro subscription (unlimited saves, style profile, wardrobe tracker)
+- Avoid brand partnerships early — conflicts with "unbiased budget styling" positioning
+
+### 5.3 Scaling the Catalog
+
+- Automate new item ingestion: scrape + Gemini-label new arrivals weekly
+- Add user-requested categories based on zero-result search queries
+- Target: 5,000 items in catalog by Month 3
+
+---
+
+## Technology Stack Summary
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Frontend | React + Vite + TypeScript | Web app, fast dev/build cycle |
+| Styling | Tailwind CSS | Utility-first styling, fast iteration |
+| Routing | React Router | Page navigation |
+| Data fetching | TanStack Query | Caching, loading/error states |
+| State | Zustand | Lightweight global state |
+| Backend | Node.js + Express | REST API, request handling, caching |
+| Database | MongoDB Atlas | Item catalog, metadata, embeddings |
+| AI — Assembly | Claude Sonnet / GPT-4o | Outfit intent + combination reasoning |
+| AI — Labeling | Gemini Vision API | Auto-generate metadata from images |
+| Live Inventory | Amazon PA-API + RapidAPI | Real-time product fetch |
+| Caching | Redis | Cache live API results (15 min TTL) |
+| Frontend Hosting | Vercel / Netlify | Zero-config Vite deploys |
+| Backend Hosting | Railway / Render | Cheap MVP hosting |
+| Auth | Firebase Auth | User accounts, saved outfits |
+| Analytics | Mixpanel / PostHog | Track clicks, conversions, drop-offs |
+
+---
+
+## Key Risks & Mitigations
+
+### Risk 1 — Platform API Access
+Myntra has no public affiliate API; Ajio is restrictive.
+**Mitigation:** Start with Amazon + RapidAPI aggregators. Negotiate direct access after traction.
+
+### Risk 2 — Inventory Freshness
+Items can go out of stock between recommendation and click.
+**Mitigation:** Show real-time stock status. Add a "similar items" fallback if the primary item is OOS.
+
+### Risk 3 — AI Assembly Quality
+AI may recommend items that meet criteria but don't visually work together.
+**Mitigation:** Collect thumbs up/down data from day 1; use it to iteratively improve prompts.
+
+### Risk 4 — Competitor Response
+Myntra or Amazon could add a similar cross-platform feature.
+**Mitigation:** Go deep on the Indian festive/ethnic niche — incumbents move slowly on niche, non-core features.
+
+---
+
+*WearWise — Implementation Plan v1.0*

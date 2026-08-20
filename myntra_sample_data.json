@@ -1,0 +1,1310 @@
+[
+  {
+    "landingPageUrl": "shirts/r.code+by+the+roadster+life+co./rcode-by-the-roadster-life-co-men-standard-striped-casual-shirt/42005719/buy",
+    "loyaltyPointsEnabled": false,
+    "adId": "",
+    "isPLA": false,
+    "productId": 42005719,
+    "product": "R.Code by The Roadster Life Co. Men Standard Striped Casual Shirt",
+    "productName": "R.Code by The Roadster Life Co. Men Standard Striped Casual Shirt",
+    "rating": 3.9418845176696777,
+    "ratingCount": 2409,
+    "isFastFashion": true,
+    "futureDiscountedPrice": 0,
+    "futureDiscountStartDate": "",
+    "discount": 2200,
+    "brand": "R.Code by The Roadster Life Co.",
+    "searchImage": "http://assets.myntassets.com/assets/images/2026/MAY/9/6poc5D1c_f7b83268ab5745fea02a394645a9ae59.jpg",
+    "effectiveDiscountPercentageAfterTax": 0,
+    "effectiveDiscountAmountAfterTax": 0,
+    "buyButtonWinnerSkuId": 134207862,
+    "buyButtonWinnerSellerPartnerId": 36839,
+    "relatedStylesCount": 0,
+    "relatedStylesType": "",
+    "productVideos": [],
+    "inventoryInfo": [
+      {
+        "skuId": 134207862,
+        "label": "44",
+        "inventory": 8573,
+        "available": true,
+        "brandSizeLabel": "44"
+      }
+    ],
+    "colourVariants": [
+      {
+        "styleId": 42005719,
+        "baseColourHex": "#0074D9",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/MAY/9/6poc5D1c_f7b83268ab5745fea02a394645a9ae59.jpg"
+      },
+      {
+        "styleId": 44651622,
+        "baseColourHex": "#f1a9c4",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/JULY/26/tdVIN2qV_f188a546306c4ee2b083f1954e204112.jpg"
+      },
+      {
+        "styleId": 42005680,
+        "baseColourHex": "#2e8b57",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/MAY/9/GdnIb9dF_efa65b16c0ad4c1596e0c360aaec4a75.jpg"
+      },
+      {
+        "styleId": 42005681,
+        "baseColourHex": "#808080",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/JULY/3/00lj7ckc_26a87276526341c3a59cf4d52b29289c.jpg"
+      }
+    ],
+    "sizes": "40,42,44",
+    "images": [
+      {
+        "view": "default",
+        "src": "http://assets.myntassets.com/assets/images/2026/MAY/9/6poc5D1c_f7b83268ab5745fea02a394645a9ae59.jpg"
+      },
+      {
+        "view": "size_representation",
+        "src": ""
+      },
+      {
+        "view": "top",
+        "src": "http://assets.myntassets.com/assets/images/2026/MAY/9/Sd3Zo4BL_529d06969e004e148be878229836a01e.jpg"
+      },
+      {
+        "view": "back",
+        "src": "http://assets.myntassets.com/assets/images/2026/MAY/9/FAKuGJeL_775610400ac147beb4b9c44b10e53d4e.jpg"
+      },
+      {
+        "view": "left",
+        "src": "http://assets.myntassets.com/assets/images/2026/MAY/9/UxTL9i3H_d731cb150e3d45f9b8c430670c4c4607.jpg"
+      },
+      {
+        "view": "right",
+        "src": "http://assets.myntassets.com/assets/images/2026/MAY/9/Y0EcZK7L_7fbd289b13ea41efaa9b6057c5b6209a.jpg"
+      },
+      {
+        "view": "front",
+        "src": "http://assets.myntassets.com/assets/images/2026/MAY/9/zwo9fFwF_757c6d30deb0448d848d9d3cc1e81153.jpg"
+      },
+      {
+        "view": "search",
+        "src": "http://assets.myntassets.com/assets/images/2026/MAY/9/6poc5D1c_f7b83268ab5745fea02a394645a9ae59.jpg"
+      }
+    ],
+    "gender": "Men",
+    "primaryColour": "Blue",
+    "discountLabel": "Flat_Search_Percent",
+    "discountDisplayLabel": "(82% OFF)",
+    "additionalInfo": "Casual Shirt",
+    "category": "Shirts",
+    "mrp": 2699,
+    "price": 499,
+    "advanceOrderTag": "",
+    "colorVariantAvailable": true,
+    "productimagetag": "",
+    "listViews": 0,
+    "discountType": "1",
+    "tdBxGyText": "",
+    "catalogDate": "1778112000000",
+    "season": "Summer",
+    "year": "2026",
+    "isPersonalised": false,
+    "eorsPicksTag": "",
+    "personalizedCoupon": "",
+    "personalizedCouponValue": 0,
+    "productMeta": "",
+    "systemAttributes": [
+      {
+        "attribute": "SA_XT_HOUSE_OF_BRANDS",
+        "value": "House of Brands",
+        "metaInfo": ""
+      }
+    ],
+    "attributeTagsPriorityList": [],
+    "preferredDeliveryTag": "",
+    "deliveryPromise": "",
+    "expressTags": [],
+    "couponData": {
+      "couponDiscount": 150,
+      "endDate": "1788114540000",
+      "tagLink": "https://www.myntra.com/online-fashion-store",
+      "couponDescription": {
+        "description": "{bestPriceText} {bestPrice} with coupon",
+        "couponCode": "MYNTRAHALFPRICE",
+        "bestPrice": 349,
+        "bestPriceText": "Best Price",
+        "templateInfo": {
+          "templateName": "template1",
+          "attributes": {
+            "couponDiscount": "",
+            "couponCode": "identifier1",
+            "bestPrice": "identifier1",
+            "bestPriceText": "identifier1"
+          }
+        }
+      }
+    },
+    "productMetaData": {
+      "plaSlot": false,
+      "plaSlotType": "",
+      "plaReason": "",
+      "plaRank": 0,
+      "adSource": "",
+      "adsMeta": null,
+      "lmsMetadata": "",
+      "isUld": false,
+      "organicMeta": {
+        "metasrcDsExplore": "",
+        "metasrcDsCohort": "",
+        "metasrcDsFwdCohort": "",
+        "exploreReason": "",
+        "exploreSlot": false,
+        "isExplore": false
+      },
+      "instrumentationMetaData": {
+        "bannerDept": "merch",
+        "isPLAEnabled": "true"
+      }
+    },
+    "virtualTryOn": {
+      "vtrPartner": ""
+    },
+    "vtrApplicable": false,
+    "articleType": {
+      "typeName": "Shirts"
+    },
+    "subCategory": {
+      "typeName": "Topwear"
+    },
+    "masterCategory": {
+      "typeName": "Apparel"
+    },
+    "mediaData": [],
+    "hasMultipleSizes": true,
+    "relatedColoursCount": 3,
+    "styleTagEntry": {
+      "tagGroups": {
+        "attributeTags": {},
+        "miscTags": {
+          "tagInfos": [
+            {
+              "metadata": {
+                "fwd_exclusive": "",
+                "high_performing": "high",
+                "meta_affiliate_commission": "Commission_11",
+                "omni": "",
+                "premiumness_tag": "Mass",
+                "yt_commission_tag": "Commission_13"
+              },
+              "name": "Martech",
+              "tagId": "Martech"
+            }
+          ]
+        },
+        "pricing": {},
+        "selection": {
+          "tagInfos": [
+            {
+              "name": "House of Brands",
+              "tagId": "House_of_Brands"
+            }
+          ]
+        },
+        "socialProofing": {
+          "tagInfos": [
+            {
+              "metadata": {
+                "count": "829"
+              },
+              "tagId": "PDP_Views"
+            }
+          ]
+        },
+        "trends": {},
+        "trust": {}
+      }
+    },
+    "brandLogo": "",
+    "rankingSource": null,
+    "serviceableSizes": "",
+    "concernArticleAttrs": [],
+    "saleInfo": null,
+    "source": "others-search",
+    "nepData": null
+  },
+  {
+    "landingPageUrl": "shirts/roadster/the-roadster-life-co-spread-collar-pure-cotton-casual-shirt/34947504/buy",
+    "loyaltyPointsEnabled": false,
+    "adId": "",
+    "isPLA": false,
+    "productId": 34947504,
+    "product": "The Roadster Life Co. Spread Collar Pure Cotton Casual Shirt",
+    "productName": "The Roadster Life Co. Spread Collar Pure Cotton Casual Shirt",
+    "rating": 4.326610565185547,
+    "ratingCount": 5355,
+    "isFastFashion": true,
+    "futureDiscountedPrice": 0,
+    "futureDiscountStartDate": "",
+    "discount": 1074,
+    "brand": "Roadster",
+    "searchImage": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/r9yeXpXT_e0e4370c49ad4f57b636efaa10dd5e8f.jpg",
+    "effectiveDiscountPercentageAfterTax": 0,
+    "effectiveDiscountAmountAfterTax": 0,
+    "buyButtonWinnerSkuId": 112291679,
+    "buyButtonWinnerSellerPartnerId": 26837,
+    "relatedStylesCount": 0,
+    "relatedStylesType": "",
+    "productVideos": [],
+    "inventoryInfo": [
+      {
+        "skuId": 112291679,
+        "label": "38",
+        "inventory": 77,
+        "available": true,
+        "brandSizeLabel": "S"
+      }
+    ],
+    "colourVariants": [
+      {
+        "styleId": 34947504,
+        "baseColourHex": "#8b4513",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/r9yeXpXT_e0e4370c49ad4f57b636efaa10dd5e8f.jpg"
+      },
+      {
+        "styleId": 34947492,
+        "baseColourHex": "#ede6b9",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/HjvyASAt_35b97e0dfbaa442dbd0db0bee876dbf5.jpg"
+      },
+      {
+        "styleId": 34947507,
+        "baseColourHex": "#0074D9",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/lrtb8S7a_7beff22801674495b9450b0338d99056.jpg"
+      },
+      {
+        "styleId": 34947484,
+        "baseColourHex": "#3c4477",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/mwU8tLAW_fa8219a05c7c4fc7a7d9b4523e59aa56.jpg"
+      },
+      {
+        "styleId": 34947488,
+        "baseColourHex": "#e0b0ff",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/SEPTEMBER/11/smet23V1_2d42cb3f38ac4d8288cfdc7474305c0a.jpg"
+      },
+      {
+        "styleId": 34947495,
+        "baseColourHex": "#f2f2f2",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/8oqbdSye_3c15c9ca87524074a7c08c371ed6598d.jpg"
+      },
+      {
+        "styleId": 34947473,
+        "baseColourHex": "#36454f",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/YOn8pP01_c155f9f6e3ac40febfd18216c4d6de30.jpg"
+      },
+      {
+        "styleId": 34947475,
+        "baseColourHex": "#e8e6cf",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/3djqmPGm_ff61438b9a144675810d7cd574b2f09a.jpg"
+      },
+      {
+        "styleId": 34947480,
+        "baseColourHex": "#2e8b57",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/fexVo0c2_4f4dcecd83af4860b19ef72b3053a96e.jpg"
+      },
+      {
+        "styleId": 34947500,
+        "baseColourHex": "#b03060",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/SEPTEMBER/11/v59U9nB3_9f01498a68e2474f981ada7369dbd36b.jpg"
+      }
+    ],
+    "sizes": "38,40,42,44",
+    "images": [
+      {
+        "view": "default",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/r9yeXpXT_e0e4370c49ad4f57b636efaa10dd5e8f.jpg"
+      },
+      {
+        "view": "front",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/fsXfgnxI_792f2df065c04d388792e58381cb96c4.jpg"
+      },
+      {
+        "view": "image12",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/51z9q6bX_9e335a343a984991bf135beaf1392973.jpg"
+      },
+      {
+        "view": "search",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/r9yeXpXT_e0e4370c49ad4f57b636efaa10dd5e8f.jpg"
+      },
+      {
+        "view": "top",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/1wWOknN5_6a0f8b4289dd49f29dc862a499a5c627.jpg"
+      },
+      {
+        "view": "back",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/Mk0HO0JB_2c527e0104a941f883c0f3caa35d0f7d.jpg"
+      },
+      {
+        "view": "right",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/aMuyOcvu_a142928cc53f487da8c35482a1cb2446.jpg"
+      },
+      {
+        "view": "image11",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/uzQCGAuB_9ac25a32ad4f4eacb9130621b82cfed5.jpg"
+      },
+      {
+        "view": "size_representation",
+        "src": ""
+      },
+      {
+        "view": "bottom",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/cXJsIbJO_892bad38653b4bf1bf1d0a5249043881.jpg"
+      },
+      {
+        "view": "left",
+        "src": "http://assets.myntassets.com/assets/images/2025/AUGUST/29/Bx1mwuhh_08a58b58319745cba1007a9615a4d16e.jpg"
+      }
+    ],
+    "gender": "Men",
+    "primaryColour": "Brown",
+    "discountLabel": "Flat_Search_Percent",
+    "discountDisplayLabel": "(67% OFF)",
+    "additionalInfo": "Spread Collar Casual Shirt",
+    "category": "Shirts",
+    "mrp": 1599,
+    "price": 525,
+    "advanceOrderTag": "",
+    "colorVariantAvailable": true,
+    "productimagetag": "",
+    "listViews": 0,
+    "discountType": "1",
+    "tdBxGyText": "",
+    "catalogDate": "1756339200000",
+    "season": "Winter",
+    "year": "2025",
+    "isPersonalised": false,
+    "eorsPicksTag": "",
+    "personalizedCoupon": "",
+    "personalizedCouponValue": 0,
+    "productMeta": "",
+    "systemAttributes": [
+      {
+        "attribute": "SA_XT_PRICE_CRASH",
+        "value": "Deal of the Day",
+        "metaInfo": ""
+      },
+      {
+        "attribute": "SA_XT_HOUSE_OF_BRANDS",
+        "value": "House of Brands",
+        "metaInfo": ""
+      }
+    ],
+    "attributeTagsPriorityList": [],
+    "preferredDeliveryTag": "",
+    "deliveryPromise": "",
+    "expressTags": [],
+    "couponData": {
+      "couponDiscount": 158,
+      "endDate": "1790792940000",
+      "tagLink": "https://www.myntra.com/online-fashion-store",
+      "couponDescription": {
+        "description": "{bestPriceText} {bestPrice} with coupon",
+        "couponCode": "MYNTRASAVE",
+        "bestPrice": 367,
+        "bestPriceText": "Best Price",
+        "templateInfo": {
+          "templateName": "template1",
+          "attributes": {
+            "couponDiscount": "",
+            "couponCode": "identifier1",
+            "bestPrice": "identifier1",
+            "bestPriceText": "identifier1"
+          }
+        }
+      }
+    },
+    "productMetaData": {
+      "plaSlot": false,
+      "plaSlotType": "",
+      "plaReason": "",
+      "plaRank": 0,
+      "adSource": "",
+      "adsMeta": null,
+      "lmsMetadata": "",
+      "isUld": false,
+      "organicMeta": {
+        "metasrcDsExplore": "",
+        "metasrcDsCohort": "",
+        "metasrcDsFwdCohort": "",
+        "exploreReason": "",
+        "exploreSlot": false,
+        "isExplore": false
+      },
+      "instrumentationMetaData": {
+        "bannerDept": "merch",
+        "isPLAEnabled": "true"
+      }
+    },
+    "virtualTryOn": {
+      "vtrPartner": ""
+    },
+    "vtrApplicable": false,
+    "articleType": {
+      "typeName": "Shirts"
+    },
+    "subCategory": {
+      "typeName": "Topwear"
+    },
+    "masterCategory": {
+      "typeName": "Apparel"
+    },
+    "mediaData": [],
+    "hasMultipleSizes": true,
+    "relatedColoursCount": 9,
+    "styleTagEntry": {
+      "tagGroups": {
+        "attributeTags": {},
+        "miscTags": {
+          "tagInfos": [
+            {
+              "metadata": {
+                "fwd_exclusive": "",
+                "high_performing": "high",
+                "meta_affiliate_commission": "Commission_11",
+                "omni": "",
+                "premiumness_tag": "Mass",
+                "yt_commission_tag": "Commission_13"
+              },
+              "name": "Martech",
+              "tagId": "Martech"
+            }
+          ]
+        },
+        "pricing": {
+          "tagInfos": [
+            {
+              "name": "Deal of the Day",
+              "tagId": "Price_Crash"
+            }
+          ]
+        },
+        "selection": {
+          "tagInfos": [
+            {
+              "name": "House of Brands",
+              "tagId": "House_of_Brands"
+            }
+          ]
+        },
+        "socialProofing": {
+          "tagInfos": [
+            {
+              "metadata": {
+                "count": "297"
+              },
+              "tagId": "PDP_Views"
+            }
+          ]
+        },
+        "trends": {},
+        "trust": {
+          "tagInfos": [
+            {
+              "name": "Choice",
+              "tagId": "Choice"
+            }
+          ]
+        }
+      }
+    },
+    "brandLogo": "https://assets.myntassets.com/assets/images/2020/4/2/a6a4dfb7-3c3b-46f0-a004-084683f27a1a1585819057973-Roadster.jpg",
+    "rankingSource": null,
+    "serviceableSizes": "",
+    "concernArticleAttrs": [],
+    "saleInfo": null,
+    "source": "others-search",
+    "nepData": null
+  },
+  {
+    "landingPageUrl": "shirts/vestirio/vestirio-men-ombre-faded-casual-shirt/36089261/buy",
+    "loyaltyPointsEnabled": false,
+    "adId": "",
+    "isPLA": false,
+    "productId": 36089261,
+    "product": "Vestirio Men Ombre Faded Casual Shirt",
+    "productName": "Vestirio Men Ombre Faded Casual Shirt",
+    "rating": 4.231805801391602,
+    "ratingCount": 371,
+    "isFastFashion": true,
+    "futureDiscountedPrice": 0,
+    "futureDiscountStartDate": "",
+    "discount": 939,
+    "brand": "Vestirio",
+    "searchImage": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/o4BZ1QYQ_a085036a1bc846ad87fd22d60652a42d.jpg",
+    "effectiveDiscountPercentageAfterTax": 0,
+    "effectiveDiscountAmountAfterTax": 0,
+    "buyButtonWinnerSkuId": 115310441,
+    "buyButtonWinnerSellerPartnerId": 28855,
+    "relatedStylesCount": 0,
+    "relatedStylesType": "",
+    "productVideos": [],
+    "inventoryInfo": [
+      {
+        "skuId": 115310441,
+        "label": "38",
+        "inventory": 4902,
+        "available": true,
+        "brandSizeLabel": "S"
+      }
+    ],
+    "colourVariants": [
+      {
+        "styleId": 36089261,
+        "baseColourHex": "#0074D9",
+        "colour1Hex": "#f2f2f2",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/o4BZ1QYQ_a085036a1bc846ad87fd22d60652a42d.jpg"
+      },
+      {
+        "styleId": 36089255,
+        "baseColourHex": "#eadc32",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/12/JS0vJPO8_e3113000e1534aa3bc65d5541814f400.jpg"
+      },
+      {
+        "styleId": 36089258,
+        "baseColourHex": "#5eb160",
+        "colour1Hex": "#f2f2f2",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2025/AUGUST/12/c8pejboz_05bc0225984d47d7ba38539dc3c2c075.jpg"
+      }
+    ],
+    "sizes": "38,40,42,44,46",
+    "images": [
+      {
+        "view": "default",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/o4BZ1QYQ_a085036a1bc846ad87fd22d60652a42d.jpg"
+      },
+      {
+        "view": "top",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/aYuUCXDA_47e47443c67c4f04bc77616ba362dc44.jpg"
+      },
+      {
+        "view": "right",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/pcinZ04N_2f3157799fbc4070b4af858b179dda93.jpg"
+      },
+      {
+        "view": "back",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/OYvkbp7u_555753310952468d8ce40aee54b62409.jpg"
+      },
+      {
+        "view": "left",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/MC9GPPj4_f7fee511c9e941bba208bbe586bef9a0.jpg"
+      },
+      {
+        "view": "size_representation",
+        "src": ""
+      },
+      {
+        "view": "search",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/o4BZ1QYQ_a085036a1bc846ad87fd22d60652a42d.jpg"
+      },
+      {
+        "view": "front",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/9u0D6iNq_249cced8c19b45ceb2a90aeba99e02e6.jpg"
+      },
+      {
+        "view": "bottom",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/5/H9O6dE9l_5d90dc591a6548a49fb218b87603d0c1.jpg"
+      }
+    ],
+    "gender": "Men",
+    "primaryColour": "Blue",
+    "discountLabel": "Flat_Search_Percent",
+    "discountDisplayLabel": "(63% OFF)",
+    "additionalInfo": "Casual Shirt",
+    "category": "Shirts",
+    "mrp": 1499,
+    "price": 560,
+    "advanceOrderTag": "",
+    "colorVariantAvailable": true,
+    "productimagetag": "",
+    "listViews": 0,
+    "discountType": "1",
+    "tdBxGyText": "",
+    "catalogDate": "1753315200000",
+    "season": "Summer",
+    "year": "2025",
+    "isPersonalised": false,
+    "eorsPicksTag": "",
+    "personalizedCoupon": "",
+    "personalizedCouponValue": 0,
+    "productMeta": "",
+    "systemAttributes": [
+      {
+        "attribute": "isGSTiN",
+        "value": "True",
+        "metaInfo": ""
+      }
+    ],
+    "attributeTagsPriorityList": [],
+    "preferredDeliveryTag": "",
+    "deliveryPromise": "",
+    "expressTags": [],
+    "couponData": {
+      "couponDiscount": 196,
+      "endDate": "1790792700000",
+      "tagLink": "https://www.myntra.com/myntra?f=Coupons:MYNTRAEXCLUSIVE1_125410",
+      "couponDescription": {
+        "description": "{bestPriceText} {bestPrice} with coupon",
+        "couponCode": "MYNTRAEXCLUSIVE1",
+        "bestPrice": 364,
+        "bestPriceText": "Best Price",
+        "templateInfo": {
+          "templateName": "template1",
+          "attributes": {
+            "couponDiscount": "",
+            "couponCode": "identifier1",
+            "bestPrice": "identifier1",
+            "bestPriceText": "identifier1"
+          }
+        }
+      }
+    },
+    "productMetaData": {
+      "plaSlot": false,
+      "plaSlotType": "",
+      "plaReason": "",
+      "plaRank": 0,
+      "adSource": "",
+      "adsMeta": null,
+      "lmsMetadata": "",
+      "isUld": false,
+      "organicMeta": {
+        "metasrcDsExplore": "",
+        "metasrcDsCohort": "",
+        "metasrcDsFwdCohort": "",
+        "exploreReason": "",
+        "exploreSlot": false,
+        "isExplore": false
+      },
+      "instrumentationMetaData": {
+        "bannerDept": "merch",
+        "isPLAEnabled": "true"
+      }
+    },
+    "virtualTryOn": {
+      "vtrPartner": ""
+    },
+    "vtrApplicable": false,
+    "articleType": {
+      "typeName": "Shirts"
+    },
+    "subCategory": {
+      "typeName": "Topwear"
+    },
+    "masterCategory": {
+      "typeName": "Apparel"
+    },
+    "mediaData": [],
+    "hasMultipleSizes": true,
+    "relatedColoursCount": 3,
+    "styleTagEntry": {
+      "tagGroups": {
+        "attributeTags": {},
+        "miscTags": {
+          "tagInfos": [
+            {
+              "metadata": {
+                "fwd_exclusive": "",
+                "high_performing": "high",
+                "meta_affiliate_commission": "Commission_11",
+                "omni": "",
+                "premiumness_tag": "Mass",
+                "yt_commission_tag": "Commission_13"
+              },
+              "name": "Martech",
+              "tagId": "Martech"
+            }
+          ]
+        },
+        "pricing": {},
+        "selection": {},
+        "socialProofing": {
+          "tagInfos": [
+            {
+              "metadata": {
+                "count": "256"
+              },
+              "tagId": "PDP_Views"
+            }
+          ]
+        },
+        "trends": {},
+        "trust": {}
+      }
+    },
+    "brandLogo": "",
+    "rankingSource": null,
+    "serviceableSizes": "",
+    "concernArticleAttrs": [],
+    "saleInfo": null,
+    "source": "others-search",
+    "nepData": null
+  },
+  {
+    "landingPageUrl": "shirts/here%26now/herenow-men-gingham-checks-checked-casual-shirt/41955803/buy",
+    "loyaltyPointsEnabled": false,
+    "adId": "",
+    "isPLA": false,
+    "productId": 41955803,
+    "product": "HERE&NOW Men Gingham Checks Checked Casual Shirt",
+    "productName": "HERE&NOW Men Gingham Checks Checked Casual Shirt",
+    "rating": 4.2727274894714355,
+    "ratingCount": 66,
+    "isFastFashion": true,
+    "futureDiscountedPrice": 0,
+    "futureDiscountStartDate": "",
+    "discount": 1852,
+    "brand": "HERE&NOW",
+    "searchImage": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/5HY82W64_69876e31d647467584b875191640bda9.jpg",
+    "effectiveDiscountPercentageAfterTax": 0,
+    "effectiveDiscountAmountAfterTax": 0,
+    "buyButtonWinnerSkuId": 134083612,
+    "buyButtonWinnerSellerPartnerId": 898,
+    "relatedStylesCount": 0,
+    "relatedStylesType": "",
+    "productVideos": [],
+    "inventoryInfo": [
+      {
+        "skuId": 134083612,
+        "label": "38",
+        "inventory": 9,
+        "available": true,
+        "brandSizeLabel": "38"
+      }
+    ],
+    "colourVariants": [
+      {
+        "styleId": 41955803,
+        "baseColourHex": "#8b4513",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/5HY82W64_69876e31d647467584b875191640bda9.jpg"
+      },
+      {
+        "styleId": 39818826,
+        "baseColourHex": "#808080",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/FEBRUARY/3/a3oPdA37_9835537b33264c6cab08509317422e18.jpg"
+      },
+      {
+        "styleId": 42859674,
+        "baseColourHex": "#3c4477",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/JUNE/6/LFnh7y1U_768ed12fee404e1f83000952a0d90b4f.jpg"
+      },
+      {
+        "styleId": 41955808,
+        "baseColourHex": "#2e8b57",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/MAY/8/f0KVPibN_cd80b60229cf47cfaf2c18129db6269f.jpg"
+      },
+      {
+        "styleId": 41955812,
+        "baseColourHex": "#5eb160",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/AUGUST/11/q7gu9kPR_2d70ec7bede54a2697d1964330b711d2.jpg"
+      },
+      {
+        "styleId": 41955806,
+        "baseColourHex": "#d34b56",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/JULY/16/5skvB4zM_db2c6bed882e41e9929628c0edfe14ec.jpg"
+      },
+      {
+        "styleId": 41955810,
+        "baseColourHex": "#0074D9",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/AUGUST/11/3pFgUeac_af6b846759e745e9854431a4cfecd504.jpg"
+      },
+      {
+        "styleId": 42859679,
+        "baseColourHex": "#36454f",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/D8rbj1zY_f35df22324af47f6bab21a74f259eb38.jpg"
+      }
+    ],
+    "sizes": "38,40,42,44,46",
+    "images": [
+      {
+        "view": "default",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/5HY82W64_69876e31d647467584b875191640bda9.jpg"
+      },
+      {
+        "view": "search",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/5HY82W64_69876e31d647467584b875191640bda9.jpg"
+      },
+      {
+        "view": "size_representation",
+        "src": ""
+      },
+      {
+        "view": "top",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/6sTubygy_d7e05f600d094cf981583807a91b9c1e.jpg"
+      },
+      {
+        "view": "left",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/OQgH8Qth_7a925d9aefb743fe80f79afefe528d1a.jpg"
+      },
+      {
+        "view": "front",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/CN22A1eL_c99345a4c981442681c36670dfa23f47.jpg"
+      },
+      {
+        "view": "right",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/DTHl43uT_5e4c9a95054f468182ba47ff534d7b6e.jpg"
+      },
+      {
+        "view": "bottom",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/UVSPqcZJ_f7e82c344c674719844f61cfe93ba9e7.jpg"
+      },
+      {
+        "view": "back",
+        "src": "http://assets.myntassets.com/assets/images/2026/AUGUST/4/5sxdl55p_998d3ad1c832421485a953c61260fb30.jpg"
+      }
+    ],
+    "gender": "Men",
+    "primaryColour": "Brown",
+    "discountLabel": "Flat_Search_Percent",
+    "discountDisplayLabel": "(74% OFF)",
+    "additionalInfo": "Casual Shirt",
+    "category": "Shirts",
+    "mrp": 2499,
+    "price": 647,
+    "advanceOrderTag": "",
+    "colorVariantAvailable": true,
+    "productimagetag": "",
+    "listViews": 0,
+    "discountType": "1",
+    "tdBxGyText": "",
+    "catalogDate": "1778112000000",
+    "season": "Summer",
+    "year": "2026",
+    "isPersonalised": false,
+    "eorsPicksTag": "",
+    "personalizedCoupon": "",
+    "personalizedCouponValue": 0,
+    "productMeta": "",
+    "systemAttributes": [
+      {
+        "attribute": "SA_XT_HOUSE_OF_BRANDS",
+        "value": "House of Brands",
+        "metaInfo": ""
+      }
+    ],
+    "attributeTagsPriorityList": [],
+    "preferredDeliveryTag": "",
+    "deliveryPromise": "",
+    "expressTags": [],
+    "couponData": null,
+    "productMetaData": {
+      "plaSlot": false,
+      "plaSlotType": "",
+      "plaReason": "",
+      "plaRank": 0,
+      "adSource": "",
+      "adsMeta": null,
+      "lmsMetadata": "",
+      "isUld": false,
+      "organicMeta": {
+        "metasrcDsExplore": "EXPLORE_STYLES_20260817_1900",
+        "metasrcDsCohort": "",
+        "metasrcDsFwdCohort": "",
+        "exploreReason": "",
+        "exploreSlot": true,
+        "isExplore": true
+      },
+      "instrumentationMetaData": {
+        "bannerDept": "merch",
+        "isPLAEnabled": "true"
+      }
+    },
+    "virtualTryOn": {
+      "vtrPartner": ""
+    },
+    "vtrApplicable": false,
+    "articleType": {
+      "typeName": "Shirts"
+    },
+    "subCategory": {
+      "typeName": "Topwear"
+    },
+    "masterCategory": {
+      "typeName": "Apparel"
+    },
+    "mediaData": [],
+    "hasMultipleSizes": true,
+    "relatedColoursCount": 14,
+    "styleTagEntry": {
+      "tagGroups": {
+        "attributeTags": {},
+        "miscTags": {
+          "tagInfos": [
+            {
+              "metadata": {
+                "fwd_exclusive": "",
+                "high_performing": "",
+                "meta_affiliate_commission": "Commission_11",
+                "omni": "",
+                "premiumness_tag": "Mass",
+                "yt_commission_tag": "Commission_13"
+              },
+              "name": "Martech",
+              "tagId": "Martech"
+            }
+          ]
+        },
+        "pricing": {},
+        "selection": {
+          "tagInfos": [
+            {
+              "name": "House of Brands",
+              "tagId": "House_of_Brands"
+            }
+          ]
+        },
+        "socialProofing": {},
+        "trends": {},
+        "trust": {}
+      }
+    },
+    "brandLogo": "http://assets.myntassets.com/assets/images/retaillabs/2019/2/13/3014bf8c-a762-401f-b599-0b872cbd64551550060008471-Here-Now.png",
+    "rankingSource": null,
+    "serviceableSizes": "",
+    "concernArticleAttrs": [],
+    "saleInfo": null,
+    "source": "others-search",
+    "nepData": null
+  },
+  {
+    "landingPageUrl": "shirts/roadster/the-roadster-lifestyle-co--cotton-full-sleeve-shirts/29936231/buy",
+    "loyaltyPointsEnabled": false,
+    "adId": "",
+    "isPLA": false,
+    "productId": 29936231,
+    "product": "The Roadster Lifestyle Co  Cotton Full Sleeve Shirts",
+    "productName": "The Roadster Lifestyle Co  Cotton Full Sleeve Shirts",
+    "rating": 4.246809482574463,
+    "ratingCount": 36279,
+    "isFastFashion": true,
+    "futureDiscountedPrice": 0,
+    "futureDiscountStartDate": "",
+    "discount": 1418,
+    "brand": "Roadster",
+    "searchImage": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/2d3a30cb-9d6f-4c7e-b7be-9efcc11655d31718040227678TheRoadsterLifestyleCoPureCottonFullSleeveShirts1.jpg",
+    "effectiveDiscountPercentageAfterTax": 0,
+    "effectiveDiscountAmountAfterTax": 0,
+    "buyButtonWinnerSkuId": 96303647,
+    "buyButtonWinnerSellerPartnerId": 22388,
+    "relatedStylesCount": 0,
+    "relatedStylesType": "",
+    "productVideos": [],
+    "inventoryInfo": [
+      {
+        "skuId": 96303647,
+        "label": "44",
+        "inventory": 23,
+        "available": true,
+        "brandSizeLabel": "XL"
+      }
+    ],
+    "colourVariants": [
+      {
+        "styleId": 29936231,
+        "baseColourHex": "#3c4477",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/2d3a30cb-9d6f-4c7e-b7be-9efcc11655d31718040227678TheRoadsterLifestyleCoPureCottonFullSleeveShirts1.jpg"
+      },
+      {
+        "styleId": 29936237,
+        "baseColourHex": "#f2f2f2",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936237/2024/6/10/b3a433ff-96da-4f1e-afa6-ca49c057dab71718040231011TheRoadsterLifestyleCoPureCottonCasualShirts1.jpg"
+      },
+      {
+        "styleId": 29936238,
+        "baseColourHex": "#8b4513",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936238/2024/6/10/13f95bd0-8d45-44c2-943a-6402a16838d51718040231521TheRoadsterLifestyleCoPureCottonFullSleeveShirts1.jpg"
+      },
+      {
+        "styleId": 29936222,
+        "baseColourHex": "#ede6b9",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936222/2024/6/10/42c73941-b3a8-46da-82cb-46aedc15fb9e1718035247615TheRoadsterLifestyleCoPureCottonFullSleeveShirts1.jpg"
+      },
+      {
+        "styleId": 29936220,
+        "baseColourHex": "#c3b091",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936220/2024/6/10/bdef2b18-3fa0-4824-93fa-d12e0035fd271718035245565TheRoadsterLifestyleCoCottonFullSleeveShirts1.jpg"
+      },
+      {
+        "styleId": 29936221,
+        "baseColourHex": "#d34b56",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936221/2024/9/20/ded6965e-0168-4525-85af-19e7f6bec1631726843641965-The-Roadster-Lifestyle-Co-Cotton-Full-Sleeve-Shirts-66817268-1.jpg"
+      },
+      {
+        "styleId": 29936240,
+        "baseColourHex": "#b03060",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936240/2024/6/10/7217aa6a-7e37-40a2-8f9b-35f3c64085171718040232619TheRoadsterLifestyleCoPureCottonFullSleeveShirts1.jpg"
+      },
+      {
+        "styleId": 29936235,
+        "baseColourHex": "#0074D9",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936235/2024/6/10/43dc5aba-669a-47d5-a3f6-d4ee90d892b31718040231035TheRoadsterLifestyleCoPureCottonFullSleeveShirts1.jpg"
+      },
+      {
+        "styleId": 29936239,
+        "baseColourHex": "#3D9970",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936239/2024/6/10/b370cd8d-cbb5-4277-ac4d-046938a4e7a71718040232997TheRoadsterLifestyleCoPureCottonFullSleeveShirts1.jpg"
+      },
+      {
+        "styleId": 29936232,
+        "baseColourHex": "#36454f",
+        "colour1Hex": "",
+        "colour2Hex": "",
+        "imageUrl": "http://assets.myntassets.com/assets/images/29936232/2024/6/10/92904b93-b012-4d76-8f31-32c60d021d2c1718040229358TheRoadsterLifestyleCoPureCottonCasualShirts1.jpg"
+      }
+    ],
+    "sizes": "38,40,42,44",
+    "images": [
+      {
+        "view": "default",
+        "src": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/2d3a30cb-9d6f-4c7e-b7be-9efcc11655d31718040227678TheRoadsterLifestyleCoPureCottonFullSleeveShirts1.jpg"
+      },
+      {
+        "view": "top",
+        "src": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/6a596c2a-d87c-4447-ae58-ae066272cfff1718040227630TheRoadsterLifestyleCoPureCottonFullSleeveShirts6.jpg"
+      },
+      {
+        "view": "back",
+        "src": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/3e9fb97f-98d2-405b-a155-027c2b5db9c51718040227659TheRoadsterLifestyleCoPureCottonFullSleeveShirts3.jpg"
+      },
+      {
+        "view": "front",
+        "src": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/83bc30cb-d8aa-4a11-82cb-6a390754ec8b1718040227669TheRoadsterLifestyleCoPureCottonFullSleeveShirts2.jpg"
+      },
+      {
+        "view": "size_representation",
+        "src": ""
+      },
+      {
+        "view": "left",
+        "src": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/f5478ea9-32b1-41a8-9676-fa2a99ff9f041718040227622TheRoadsterLifestyleCoPureCottonFullSleeveShirts5.jpg"
+      },
+      {
+        "view": "bottom",
+        "src": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/592772d3-feb9-4857-99e4-d8fff8842cdc1718040227650TheRoadsterLifestyleCoPureCottonFullSleeveShirts7.jpg"
+      },
+      {
+        "view": "right",
+        "src": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/ea4f28aa-f3a3-4680-9717-52579e7696a51718040227640TheRoadsterLifestyleCoPureCottonFullSleeveShirts4.jpg"
+      },
+      {
+        "view": "search",
+        "src": "http://assets.myntassets.com/assets/images/29936231/2024/6/10/2d3a30cb-9d6f-4c7e-b7be-9efcc11655d31718040227678TheRoadsterLifestyleCoPureCottonFullSleeveShirts1.jpg"
+      }
+    ],
+    "gender": "Men",
+    "primaryColour": "Navy Blue",
+    "discountLabel": "Flat_Search_Percent",
+    "discountDisplayLabel": "(71% OFF)",
+    "additionalInfo": "Cotton Full Sleeve Shirts",
+    "category": "Shirts",
+    "mrp": 1999,
+    "price": 581,
+    "advanceOrderTag": "",
+    "colorVariantAvailable": true,
+    "productimagetag": "",
+    "listViews": 0,
+    "discountType": "1",
+    "tdBxGyText": "",
+    "catalogDate": "1717632000000",
+    "season": "Summer",
+    "year": "2023",
+    "isPersonalised": false,
+    "eorsPicksTag": "",
+    "personalizedCoupon": "",
+    "personalizedCouponValue": 0,
+    "productMeta": "",
+    "systemAttributes": [
+      {
+        "attribute": "isGSTiN",
+        "value": "True",
+        "metaInfo": ""
+      },
+      {
+        "attribute": "SA_XT_HOUSE_OF_BRANDS",
+        "value": "House of Brands",
+        "metaInfo": ""
+      }
+    ],
+    "attributeTagsPriorityList": [],
+    "preferredDeliveryTag": "",
+    "deliveryPromise": "",
+    "expressTags": [],
+    "couponData": {
+      "couponDiscount": 175,
+      "endDate": "1790792940000",
+      "tagLink": "https://www.myntra.com/online-fashion-store",
+      "couponDescription": {
+        "description": "{bestPriceText} {bestPrice} with coupon",
+        "couponCode": "MYNTRASAVE",
+        "bestPrice": 406,
+        "bestPriceText": "Best Price",
+        "templateInfo": {
+          "templateName": "template1",
+          "attributes": {
+            "couponDiscount": "",
+            "couponCode": "identifier1",
+            "bestPrice": "identifier1",
+            "bestPriceText": "identifier1"
+          }
+        }
+      }
+    },
+    "productMetaData": {
+      "plaSlot": false,
+      "plaSlotType": "",
+      "plaReason": "",
+      "plaRank": 0,
+      "adSource": "",
+      "adsMeta": null,
+      "lmsMetadata": "",
+      "isUld": false,
+      "organicMeta": {
+        "metasrcDsExplore": "",
+        "metasrcDsCohort": "",
+        "metasrcDsFwdCohort": "",
+        "exploreReason": "",
+        "exploreSlot": false,
+        "isExplore": false
+      },
+      "instrumentationMetaData": {
+        "bannerDept": "merch",
+        "isPLAEnabled": "true"
+      }
+    },
+    "virtualTryOn": {
+      "vtrPartner": ""
+    },
+    "vtrApplicable": false,
+    "articleType": {
+      "typeName": "Shirts"
+    },
+    "subCategory": {
+      "typeName": "Topwear"
+    },
+    "masterCategory": {
+      "typeName": "Apparel"
+    },
+    "mediaData": [],
+    "hasMultipleSizes": true,
+    "relatedColoursCount": 9,
+    "styleTagEntry": {
+      "tagGroups": {
+        "attributeTags": {},
+        "miscTags": {
+          "tagInfos": [
+            {
+              "metadata": {
+                "fwd_exclusive": "",
+                "high_performing": "high",
+                "meta_affiliate_commission": "Commission_11",
+                "omni": "",
+                "premiumness_tag": "Mass",
+                "yt_commission_tag": "Commission_13"
+              },
+              "name": "Martech",
+              "tagId": "Martech"
+            }
+          ]
+        },
+        "pricing": {},
+        "selection": {
+          "tagInfos": [
+            {
+              "name": "House of Brands",
+              "tagId": "House_of_Brands"
+            }
+          ]
+        },
+        "socialProofing": {
+          "tagInfos": [
+            {
+              "metadata": {
+                "count": "473"
+              },
+              "tagId": "PDP_Views"
+            }
+          ]
+        },
+        "trends": {},
+        "trust": {}
+      }
+    },
+    "brandLogo": "https://assets.myntassets.com/assets/images/2020/4/2/a6a4dfb7-3c3b-46f0-a004-084683f27a1a1585819057973-Roadster.jpg",
+    "rankingSource": null,
+    "serviceableSizes": "",
+    "concernArticleAttrs": [],
+    "saleInfo": null,
+    "source": "others-search",
+    "nepData": null
+  }
+]

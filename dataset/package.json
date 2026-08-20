@@ -1,0 +1,20 @@
+{
+  "name": "wearwise-dataset",
+  "version": "1.0.0",
+  "description": "Scraper and ingestion utilities for WearWise dataset",
+  "main": "master_scraper.js",
+  "scripts": {
+    "scrape:bulk": "node master_scraper.js",
+    "scrape:meesho": "node meesho_scraper.js",
+    "ingest": "node html_ingester.js",
+    "db:clear": "node backup_and_clear.js",
+    "db:sync": "node sync_to_mongo.js"
+  },
+  "dependencies": {
+    "axios": "^1.19.0",
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^17.4.2",
+    "mongoose": "^9.9.1",
+    "puppeteer": "^22.6.0"
+  }
+}
