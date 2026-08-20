@@ -177,3 +177,5 @@ app.listen(PORT, () => {
   console.log(`🚀 WearWise Backend Server running on port ${PORT}`);
   console.log(`📂 Static assets served from: ${path.join(__dirname, 'dataset', 'raw')} at http://localhost:${PORT}/images/`);
 });
+
+
