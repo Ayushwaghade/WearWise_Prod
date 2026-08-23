@@ -6,7 +6,7 @@ const path = require('path');
 const { getRecommendations, getPlaygroundCompletion } = require('./controllers/recommendController');
 const { handleImageProxy } = require('./controllers/imageProxyController');
 const { handleChatStylist } = require('./controllers/chatController');
-const { fetchMyntraLive, getLocalProducts, searchLocalFallback } = require('./services/styleEngine');
+const { fetchMyntraLive, getLocalProducts, searchLocalFallback, autoCacheProducts, getProductsBySlug } = require('./services/styleEngine');
 const Product = require('./models/Product');
 const fs = require('fs');
 
@@ -103,11 +103,24 @@ app.get('/api/products/search', async (req, res) => {
     console.log(`📡 Catalog Search: Scraping Myntra live for "${slug}"...`);
     let products = await fetchMyntraLive(slug);
 
-    // 2. Fall back to database if scrape returned empty/failed
-    if (!products || products.length === 0) {
-      console.log(`⚠️ Live scrape returned empty for catalog search "${slug}". Falling back to database...`);
-      const localProducts = await getLocalProducts();
-      products = searchLocalFallback(localProducts, category || 'all', slug);
+    // 2. Auto-cache successful scrapes for self-growing DB
+    if (products && products.length > 0) {
+      console.log(`✅ Live scrape got ${products.length} items for catalog search "${slug}".`);
+      const catMap = { shirt: 'shirt', trouser: 'trouser', shoes: 'shoes', bag: 'bag', watch: 'watch', ethnic_wear: 'ethnic_wear' };
+      const mappedCat = catMap[category] || 'shirt';
+      const cacheGender = gender || 'unisex';
+      autoCacheProducts(products, slug, cacheGender, mappedCat).catch(() => {});
+    } else {
+      // Tier 2: Slug-based DB lookup
+      console.log(`⚠️ Live scrape empty for "${slug}". Trying slug-based DB cache...`);
+      products = await getProductsBySlug(slug, gender || 'unisex', 50);
+      
+      if (!products || products.length === 0) {
+        // Tier 3: Generic text-search fallback
+        console.log(`   ⚠️ No slug cache. Falling back to generic text search...`);
+        const localProducts = await getLocalProducts();
+        products = searchLocalFallback(localProducts, category || 'all', slug);
+      }
     }
 
     // 3. Rewrite remote image paths and normalize response object
@@ -157,6 +170,35 @@ app.get('/api/products/search', async (req, res) => {
   }
 });
 
+// Database stats endpoint — monitor the self-growing database
+app.get('/api/db-stats', async (req, res) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.json({ connected: false, message: 'MongoDB not connected' });
+    }
+    const totalProducts = await Product.countDocuments();
+    const uniqueSlugs = await Product.distinct('searchSlugs');
+    const byCategory = await Product.aggregate([
+      { $group: { _id: '$category', count: { $sum: 1 } } },
+      { $sort: { count: -1 } }
+    ]);
+    const byGender = await Product.aggregate([
+      { $group: { _id: '$gender', count: { $sum: 1 } } }
+    ]);
+    
+    res.json({
+      connected: true,
+      totalProducts,
+      uniqueSlugs: uniqueSlugs.length,
+      slugSamples: uniqueSlugs.slice(0, 20),
+      byCategory,
+      byGender
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Base route for health check
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', service: 'WearWise API Engine' });
@@ -177,5 +219,3 @@ app.listen(PORT, () => {
   console.log(`🚀 WearWise Backend Server running on port ${PORT}`);
   console.log(`📂 Static assets served from: ${path.join(__dirname, 'dataset', 'raw')} at http://localhost:${PORT}/images/`);
 });
-
-

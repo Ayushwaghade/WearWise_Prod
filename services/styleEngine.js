@@ -167,6 +167,101 @@ async function fetchMyntraLive(query, limit = 50) {
 }
 
 /**
+ * AUTO-CACHE: Save live-scraped products to MongoDB for self-growing database.
+ * Uses upsert on productUrl to prevent duplicates.
+ * Appends the searchSlug to each product's searchSlugs array for future lookups.
+ */
+async function autoCacheProducts(scrapedItems, slug, gender, mappedCategory) {
+  if (mongoose.connection.readyState !== 1) return; // Skip if no DB connection
+  
+  let cached = 0;
+  const ops = scrapedItems.map(p => {
+    const productUrl = p.landingPageUrl 
+      ? `https://www.myntra.com/${p.landingPageUrl}` 
+      : (p.productUrl || `https://www.myntra.com/product/${p.productId || Date.now()}`);
+    
+    const doc = {
+      title: p.productName || p.title || 'Unknown',
+      price: p.price || p.mrp || 0,
+      mrp: p.mrp || p.price || 0,
+      platform: 'Myntra',
+      category: mappedCategory,
+      gender: gender,
+      brand: p.brand || '',
+      primaryColour: p.primaryColour || '',
+      searchImage: p.searchImage || (p.images && p.images[0]?.src) || '',
+      rating: p.rating ? Number(p.rating) : null,
+      sizes: p.sizes || '',
+      productUrl: productUrl
+    };
+
+    return {
+      updateOne: {
+        filter: { productUrl: productUrl },
+        update: { 
+          $set: doc,
+          $addToSet: { searchSlugs: slug }
+        },
+        upsert: true
+      }
+    };
+  });
+
+  try {
+    if (ops.length > 0) {
+      const result = await Product.bulkWrite(ops, { ordered: false });
+      cached = (result.upsertedCount || 0) + (result.modifiedCount || 0);
+      console.log(`   💾 Auto-cached ${cached} products to DB for slug "${slug}" (${result.upsertedCount || 0} new, ${result.modifiedCount || 0} updated).`);
+    }
+  } catch (err) {
+    // Ignore duplicate key errors gracefully
+    if (err.code !== 11000) {
+      console.warn(`   ⚠️ Auto-cache warning for "${slug}": ${err.message}`);
+    }
+  }
+}
+
+/**
+ * SLUG-BASED DB LOOKUP: Query the self-growing database by matching searchSlugs.
+ * This is the primary fallback when live scraping fails on cloud.
+ */
+async function getProductsBySlug(slug, gender, limit = 15) {
+  if (mongoose.connection.readyState !== 1) return [];
+  
+  try {
+    const results = await Product.find({
+      searchSlugs: slug,
+      gender: gender
+    }).limit(limit).lean();
+    
+    if (results.length > 0) {
+      console.log(`   🗄️ Slug cache hit! Found ${results.length} products for "${slug}" in database.`);
+      return results;
+    }
+
+    // Fuzzy fallback: search by category + partial slug term matching
+    const slugTerms = slug.split('-').filter(t => !['men', 'women', 'mens', 'womens'].includes(t));
+    const regexPattern = slugTerms.map(t => `(?=.*${t})`).join('');
+    
+    const fuzzyResults = await Product.find({
+      gender: gender,
+      $or: [
+        { searchSlugs: { $regex: regexPattern, $options: 'i' } },
+        { title: { $regex: regexPattern, $options: 'i' } }
+      ]
+    }).limit(limit).lean();
+    
+    if (fuzzyResults.length > 0) {
+      console.log(`   🗄️ Fuzzy DB match found ${fuzzyResults.length} products for "${slug}".`);
+    }
+    return fuzzyResults;
+  } catch (err) {
+    console.warn(`   ⚠️ DB slug lookup failed: ${err.message}`);
+    return [];
+  }
+}
+
+/**
  * Load local fallback products
  */
 async function getLocalProducts() {
@@ -424,26 +519,41 @@ async function generateOutfits(
   const searchQueries = await generateAISearchQueries(gender, occasion, style, mood, topColor, bottomColor, budget);
   console.log("📋 AI-Generated Search Queries:", JSON.stringify(searchQueries));
 
-  // 2. Fetch candidates from Myntra in parallel (8 items per query for diversity)
+  // 2. Fetch candidates from Myntra in parallel with 3-tier fallback
+  // Tier 1: Live scrape → auto-cache to MongoDB
+  // Tier 2: Slug-based DB lookup (self-growing cache)
+  // Tier 3: Generic text-search fallback
   const allCandidates = [];
   const fetchPromises = searchQueries.map(async (step) => {
-    let scraped = await fetchMyntraLive(step.slug, 15);
-    
-    if (!scraped || scraped.length === 0) {
-      console.log(`⚠️ Live fetch returned no items for "${step.slug}". Falling back to database...`);
-      const localProducts = await getLocalProducts();
-      scraped = searchLocalFallback(localProducts, step.category, step.slug);
-      console.log(`   💡 Local fallback found ${scraped.length} items for "${step.slug}".`);
-    }
-
-    // Take top 15 per query (8 queries × 15 = 120 products)
-    scraped = (scraped || []).slice(0, 15);
-
     const cat = (step.category || '');
     const mappedCategory = cat.startsWith('topwear') ? 'shirt' : 
                            cat === 'bottomwear' ? 'trouser' : 
                            cat === 'footwear' ? 'shoes' : 
                            cat.includes('bag') ? 'bag' : 'watch';
+    
+    // Tier 1: Live scrape from Myntra
+    let scraped = await fetchMyntraLive(step.slug, 15);
+    
+    if (scraped && scraped.length > 0) {
+      console.log(`✅ Live scrape got ${scraped.length} items for "${step.slug}".`);
+      // 🔥 AUTO-CACHE: Save to MongoDB for future fallback (fire and forget)
+      autoCacheProducts(scraped, step.slug, gender, mappedCategory).catch(() => {});
+    } else {
+      // Tier 2: Slug-based database lookup (self-growing cache)
+      console.log(`⚠️ Live fetch failed for "${step.slug}". Trying slug-based DB cache...`);
+      scraped = await getProductsBySlug(step.slug, gender, 15);
+      
+      if (!scraped || scraped.length === 0) {
+        // Tier 3: Generic text-search fallback on all local products
+        console.log(`   ⚠️ No slug cache for "${step.slug}". Falling back to generic text search...`);
+        const localProducts = await getLocalProducts();
+        scraped = searchLocalFallback(localProducts, step.category, step.slug);
+        console.log(`   💡 Generic fallback found ${scraped.length} items for "${step.slug}".`);
+      }
+    }
+
+    // Take top 15 per query (8 queries × 15 = 120 products)
+    scraped = (scraped || []).slice(0, 15);
     
     scraped.forEach(p => {
       p.category = mappedCategory;
@@ -627,6 +737,7 @@ Follow the styling pipeline:
     return hydrated.sort((a, b) => a.totalPrice - b.totalPrice);
   }
   
+  return withinBudget;
 }
 
 /**
@@ -676,11 +787,24 @@ async function completeOutfitWithAI(
     }
     
     const query = `${colorTag}${slot.category}`;
+    
+    // Tier 1: Live scrape from Myntra
     let scraped = await fetchMyntraLive(query, 15);
     
-    if (!scraped || scraped.length === 0) {
-      const localProducts = await getLocalProducts();
-      scraped = searchLocalFallback(localProducts, slot.category, query);
+    if (scraped && scraped.length > 0) {
+      console.log(`✅ Live scrape got ${scraped.length} items for "${query}" (locked-slot fill).`);
+      autoCacheProducts(scraped, query, gender, slot.category).catch(() => {});
+    } else {
+      // Tier 2: Slug-based DB lookup
+      console.log(`⚠️ Live fetch failed for "${query}". Trying slug DB cache...`);
+      scraped = await getProductsBySlug(query, gender, 15);
+      
+      if (!scraped || scraped.length === 0) {
+        // Tier 3: Generic text-search fallback
+        console.log(`   ⚠️ No slug cache for "${query}". Falling back to text search...`);
+        const localProducts = await getLocalProducts();
+        scraped = searchLocalFallback(localProducts, slot.category, query);
+      }
     }
     
     scraped = (scraped || []).slice(0, 15);
@@ -812,5 +936,7 @@ module.exports = {
   buildCandidateCatalog,
   hydrateOutfits,
   completeOutfitWithAI,
-  callAIEngine
+  callAIEngine,
+  autoCacheProducts,
+  getProductsBySlug
 };
